@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>الأدمن</title>
+<body style="font:16px Tahoma,Arial,sans-serif;max-width:640px;margin:auto;padding:16px">
+<h1>لوحة الأدمن</h1><div id="login"><input id="em" type="email" placeholder="الإيميل"> <input id="pw" type="password" placeholder="الباسورد"> <button id="go">دخول</button></div><p id="msg"></p><ol id="list"></ol>
+<script src="config.js"></script><script>
+var tok;
+function api(q,o){o=o||{};o.headers={apikey:SB_KEY,Authorization:'Bearer '+tok};return fetch(SB_URL+'/rest/v1/'+q,o).then(function(r){if(!r.ok)throw 0;return r})}
+function load(){api('players?select=id,name,phone,score&order=score.desc,updated_at&limit=100').then(function(r){return r.json()}).then(function(a){
+list.textContent='';msg.textContent=a.length?'':'مفيش لاعبين، أو الحساب ده مش أدمن';
+a.forEach(function(p){var li=document.createElement('li');li.append(p.name+' — '+p.score+' — '+p.phone+' ');
+var w=document.createElement('a');w.href='https://wa.me/2'+p.phone;w.target='_blank';w.textContent='واتساب';
+var d=document.createElement('button');d.textContent='مسح';d.onclick=function(){if(confirm('تمسح '+p.name+'؟'))api('players?id=eq.'+p.id,{method:'DELETE'}).then(load)};
+li.append(w,' ',d);list.append(li)})}).catch(function(){msg.textContent='تعذر التحميل'})}
+go.onclick=function(){fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em.value,password:pw.value})}).then(function(r){return r.json()}).then(function(j){if(!j.access_token){msg.textContent='بيانات غلط';return}tok=j.access_token;login.hidden=true;load()}).catch(function(){msg.textContent='اتأكد من config.js'})};
+</script></body></html>

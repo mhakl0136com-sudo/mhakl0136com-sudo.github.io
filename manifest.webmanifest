@@ -1,0 +1,26 @@
+{
+ "name": "Wa — Employee Simulator",
+ "short_name": "Wa",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "game.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#ffffff",
+ "theme_color": "#2a1b2d",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
