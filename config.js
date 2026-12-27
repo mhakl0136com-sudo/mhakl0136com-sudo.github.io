@@ -1,3 +1,2 @@
-// حط بيانات مشروع Supabase هنا
-window.SB_URL = '';  // https://xxxx.supabase.co
-window.SB_KEY = '';  // publishable أو anon key فقط. ممنوع secret / service_role
+window.SB_URL = 'https://xkmitrkvcegvoavchofz.supabase.co';
+window.SB_KEY = 'sb_publishable_7hX02SSaOOvvCNpX814QNw_JTH2S_Ea';
